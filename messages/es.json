@@ -7,15 +7,14 @@
     "cta_cv": "Descargar CV",
     "scroll_cue": "Baja para conocer más de mí",
     "tag1a": "Winston Pichardo",
-    "tag1b": "y la",
-    "tag1c": "fecha imposible.",
-    "tag2": "Winston es el que la arregla.",
+    "tag1b": "y el",
+    "tag1c": "plazo imposible.",
+    "tag2": "Winston es el que lo cumple.",
     "bill_since": "En producción desde 2018",
     "rating": "FS",
     "rating_title": "Full Stack",
     "rating_text": "Backend primero. Frontend cuando importa.",
-    "tilt": "Activar inclinación",
-    "shots": "¿Seis tiros, o solo cinco?"
+    "tilt": "Activar inclinación"
   },
   "Room": {
     "hint": "Haz clic en un rack para explorar mi carrera",
@@ -170,9 +169,9 @@
     "form_success": "Gracias por escribirme. Te responderé pronto.",
     "form_invalid": "Revisa los campos: un nombre, un correo válido y un mensaje de al menos 10 caracteres.",
     "form_error": "No se pudo enviar el mensaje. Escríbeme directamente por correo.",
-    "go": "Anda,",
-    "ahead": "alégrame",
-    "make": "el día."
+    "go": "¿Un",
+    "ahead": "problema?",
+    "make": "Pásamelo."
   },
   "Fun": {
     "heading": "¿Te sientes con suerte?",

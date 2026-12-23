@@ -12,7 +12,7 @@ export async function Hero() {
       <div className="relative min-h-[31rem] flex-1 md:min-h-[24rem]">
         <PosterFigure
           src="/images/figure.png"
-          labels={{ tilt: t("tilt"), shots: t("shots") }}
+          labels={{ tilt: t("tilt") }}
         />
         <div className="tagline relative z-10 px-5 pt-8 text-[clamp(1.35rem,2.6vw,2.4rem)] sm:px-8 md:pt-12">
           <p>

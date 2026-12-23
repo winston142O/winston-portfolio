@@ -14,8 +14,7 @@
     "rating": "FS",
     "rating_title": "Full Stack",
     "rating_text": "Backend-first. Frontend when it counts.",
-    "tilt": "Enable tilt",
-    "shots": "Six shots, or only five?"
+    "tilt": "Enable tilt"
   },
   "Room": {
     "hint": "Click a rack to explore my career",
@@ -170,9 +169,9 @@
     "form_success": "Thanks for reaching out. I'll get back to you soon.",
     "form_invalid": "Please check the fields: a name, a valid email, and a message of at least 10 characters.",
     "form_error": "The message could not be sent. Please email me directly instead.",
-    "go": "Go",
-    "ahead": "ahead.",
-    "make": "Make my day."
+    "go": "Got",
+    "ahead": "a problem?",
+    "make": "Hand it over."
   },
   "Fun": {
     "heading": "Do you feel lucky?",

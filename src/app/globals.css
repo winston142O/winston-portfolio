@@ -208,18 +208,6 @@ dialog.sheet::backdrop {
   }
 }
 
-@keyframes punch {
-  from {
-    transform: scale(0.2);
-  }
-  60% {
-    transform: scale(1.15);
-  }
-}
-.punch {
-  animation: punch 0.16s ease-out;
-}
-
 /* Rolling year digits: clip the roll vertically, let the plates spill sideways */
 .digit {
   display: inline-block;
@@ -241,9 +229,6 @@ dialog.sheet::backdrop {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .punch {
-    animation: none;
-  }
   .digit > span {
     transition: none;
   }

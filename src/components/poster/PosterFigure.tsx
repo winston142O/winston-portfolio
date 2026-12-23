@@ -100,46 +100,16 @@ function figureBox(w: number, h: number): [number, number, number] {
   return [center - size / 2, 0, size];
 }
 
-interface Hole {
-  id: number;
-  x: number;
-  y: number;
-  size: number;
-  shape: string;
-  cracks: string;
-}
-
-const MAX_HOLES = 6;
-
-/** A ragged punch-through: an uneven blot plus a few hairline tears. */
-function makeHole(id: number, x: number, y: number): Hole {
-  const points: string[] = [];
-  for (let i = 0; i < 14; i++) {
-    const a = (i / 14) * Math.PI * 2;
-    const r = 26 + Math.random() * 16 - (i % 2) * 6;
-    points.push(`${50 + Math.cos(a) * r},${50 + Math.sin(a) * r}`);
-  }
-  let cracks = "";
-  for (let i = 0; i < 5; i++) {
-    const a = Math.random() * Math.PI * 2;
-    const r = 44 + Math.random() * 6;
-    cracks += `M${50 + Math.cos(a) * 30},${50 + Math.sin(a) * 30}L${50 + Math.cos(a + 0.12) * r},${50 + Math.sin(a + 0.12) * r}`;
-  }
-  return { id, x, y, size: 44 + Math.random() * 26, shape: points.join(" "), cracks };
-}
-
 export function PosterFigure({
   src,
   labels,
 }: {
   src: string;
-  labels: { tilt: string; shots: string };
+  labels: { tilt: string };
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [live, setLive] = useState(false);
-  const [holes, setHoles] = useState<Hole[]>([]);
   const [askTilt, setAskTilt] = useState(false);
-  const holeId = useRef(0);
 
   useEffect(() => {
     // Only phones and tablets have a tilt worth asking for
@@ -150,13 +120,6 @@ export function PosterFigure({
     }
     attachTilt();
   }, []);
-
-  // Six shots, then the sheet is replaced
-  useEffect(() => {
-    if (holes.length < MAX_HOLES) return;
-    const timer = setTimeout(() => setHoles([]), 2600);
-    return () => clearTimeout(timer);
-  }, [holes.length]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -290,14 +253,6 @@ export function PosterFigure({
       const inside =
         e.clientY > rect.top && e.clientY < rect.bottom && e.clientX < rect.right;
       if (!inside || (e.target as Element).closest("a, button")) return;
-      setHoles((prev) =>
-        prev.length >= MAX_HOLES
-          ? prev
-          : [
-              ...prev,
-              makeHole(++holeId.current, e.clientX - rect.left, e.clientY - rect.top),
-            ],
-      );
       if (reduced) return;
       // Recoil: every plate jumps away from the figure, then springs back
       for (let i = 0; i < 3; i++) {
@@ -344,28 +299,6 @@ export function PosterFigure({
         aria-hidden
         className="pointer-events-none absolute inset-0 size-full"
       />
-      {holes.map((hole) => (
-        <svg
-          key={hole.id}
-          aria-hidden
-          viewBox="0 0 100 100"
-          className="punch pointer-events-none absolute z-20"
-          style={{
-            left: hole.x - hole.size / 2,
-            top: hole.y - hole.size / 2,
-            width: hole.size,
-            height: hole.size,
-          }}
-        >
-          <path d={hole.cracks} stroke="var(--color-ink)" strokeWidth="1.2" />
-          <polygon points={hole.shape} fill="var(--color-ink)" />
-        </svg>
-      ))}
-      {holes.length >= MAX_HOLES && (
-        <p className="tagline punch absolute bottom-4 right-5 z-20 bg-ink px-3 py-1.5 text-lg text-paper sm:right-8">
-          {labels.shots}
-        </p>
-      )}
       {askTilt && (
         <button
           type="button"

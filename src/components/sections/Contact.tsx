@@ -13,7 +13,7 @@ export async function Contact() {
       id="contact"
       className="border-t-2 border-ink px-5 py-24 sm:px-8 sm:py-32"
     >
-      {/* "GO | AHEAD": the tall black bar is a text caret here */}
+      {/* Two words split by a tall black bar, which doubles as a text caret */}
       <p
         className="flex items-stretch gap-[0.14em] font-black uppercase leading-[0.84] tracking-[-0.05em] [word-spacing:0.12em]"
         aria-label={`${t("go")} ${t("ahead")} ${t("make")}`}
