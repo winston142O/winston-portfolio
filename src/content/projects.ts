@@ -9,7 +9,7 @@ export const projects: Project[] = [
       en: "Loan origination platform for a Dominican government credit agency. Staff design their own workflows with configurable stages, a custom form builder, and approval rules per credit product. Includes a real-time Kanban pipeline over WebSockets, audit logging, and report dashboards with PDF and Excel export. Load tested to hundreds of concurrent users.",
       es: "Plataforma de originación de préstamos para una entidad crediticia del gobierno dominicano. El personal define sus propios flujos con etapas configurables, un constructor de formularios a medida y reglas de aprobación por producto crediticio. Incluye un tablero Kanban en tiempo real vía WebSockets, registro de auditoría y dashboards con exportación a PDF y Excel. Probada bajo carga con cientos de usuarios concurrentes.",
     },
-    tech: ["Django", "Channels", "Celery", "PostgreSQL", "React", "TypeScript", "Docker"],
+    tech: ["Django", "Django REST Framework", "Channels", "Celery", "PostgreSQL", "React", "TypeScript", "Docker", "AWS S3", "Azure", "Twilio"],
     featured: true,
   },
   {

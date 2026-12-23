@@ -6,20 +6,35 @@ export async function About() {
   const t = await getTranslations("About");
 
   return (
-    <section id="about" className="mx-auto w-full max-w-3xl px-6 py-24">
-      <div className="flex flex-col items-center gap-8 sm:flex-row sm:items-start">
+    <section
+      id="about"
+      className="relative overflow-hidden border-t-2 border-ink px-5 py-24 sm:px-8 sm:py-32"
+    >
+      <div className="torn absolute right-0 top-0 hidden w-72 lg:block xl:w-96">
         <Image
           src={portrait}
           alt="Winston Pichardo"
-          width={192}
-          height={192}
-          className="size-48 shrink-0 rounded-2xl object-cover ring-1 ring-emerald-500/40"
+          width={384}
+          height={384}
+          className="w-full contrast-150 grayscale"
         />
-        <div className="text-center sm:text-left">
-          <h2 className="text-3xl font-bold sm:text-4xl">{t("title")}</h2>
-          <p className="mt-4 text-neutral-400">{t("p1")}</p>
-          <p className="mt-3 text-neutral-400">{t("p2")}</p>
-          <p className="mt-3 text-neutral-400">{t("p3")}</p>
+      </div>
+
+      <div className="mx-auto grid max-w-6xl gap-x-16 gap-y-12 lg:grid-cols-[5fr_6fr]">
+        <p className="tagline reg text-[clamp(2rem,4.4vw,3.6rem)]">
+          {t("q1")}
+          <br />
+          <br />
+          {t("q2")}
+          <br />
+          <br />
+          <span className="text-signal">{t("q3")}</span>
+        </p>
+        <div className="max-w-xl lg:pt-64">
+          <h2 className="display text-4xl">{t("title")}</h2>
+          <p className="mt-6 text-lg font-medium leading-relaxed">{t("p1")}</p>
+          <p className="mt-4 leading-relaxed">{t("p2")}</p>
+          <p className="mt-4 leading-relaxed">{t("p3")}</p>
         </div>
       </div>
     </section>

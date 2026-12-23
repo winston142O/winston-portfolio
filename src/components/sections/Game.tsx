@@ -200,11 +200,11 @@ export function Game() {
   const playing = phase === "playing";
 
   return (
-    <section id="game" className="mx-auto w-full max-w-3xl px-6 py-24">
-      <h2 className="text-3xl font-bold sm:text-4xl">{t("title")}</h2>
-      <p className="mt-2 text-neutral-400">{t("subtitle")}</p>
+    <section id="game" className="w-full">
+      <h3 className="display text-4xl">{t("title")}</h3>
+      <p className="mt-2 font-medium text-paper/70">{t("subtitle")}</p>
 
-      <div className="mt-8 rounded-2xl border border-neutral-800 bg-neutral-950/85 p-5 sm:p-6">
+      <div className="mt-8 border-2 border-paper/30 p-5 sm:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 font-mono text-xs text-neutral-500">
           <span>
             {t("uptime")}{" "}
@@ -214,7 +214,7 @@ export function Game() {
           </span>
           <span>
             {t("health")}{" "}
-            <span className="tracking-widest text-emerald-400">
+            <span className="tracking-widest text-signal">
               {"|".repeat(g.health)}
               <span className="text-neutral-700">
                 {"|".repeat(MAX_HEALTH - g.health)}
@@ -238,11 +238,11 @@ export function Game() {
         <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
           {g.services.map((s) => {
             const tone = s.failing
-              ? "border-amber-500/80 bg-amber-500/10 text-amber-300"
+              ? "border-peach bg-peach/15 text-peach"
               : s.flashKind === "down"
-                ? "border-red-500/80 bg-red-500/10 text-red-300"
+                ? "border-signal bg-signal/20 text-signal"
                 : s.flashKind === "fix"
-                  ? "border-emerald-400/80 bg-emerald-500/10 text-emerald-300"
+                  ? "border-paper bg-paper/15 text-paper"
                   : "border-neutral-800 text-neutral-500";
             return (
               <button
@@ -250,7 +250,7 @@ export function Game() {
                 onClick={() => fix(s.id)}
                 disabled={!playing || !s.failing}
                 aria-label={`${s.id}: ${s.failing ? t("failing") : t("ok")}`}
-                className={`relative overflow-hidden rounded-xl border px-4 py-4 text-left transition-colors ${tone} ${
+                className={`relative overflow-hidden border-2 px-4 py-4 text-left transition-colors ${tone} ${
                   s.failing ? "cursor-pointer" : "cursor-default"
                 }`}
               >
@@ -264,7 +264,7 @@ export function Game() {
                 </span>
                 {s.failing && (
                   <span
-                    className="absolute inset-x-0 bottom-0 h-0.5 bg-amber-400"
+                    className="absolute inset-x-0 bottom-0 h-0.5 bg-peach"
                     style={{
                       width: `${(s.timeLeft / s.window) * 100}%`,
                     }}
@@ -278,7 +278,7 @@ export function Game() {
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
           {phase === "over" ? (
             <p className="font-mono text-sm">
-              <span className="text-red-400">{t("outage")}</span>{" "}
+              <span className="text-signal">{t("outage")}</span>{" "}
               <span className="text-neutral-400">
                 {t("result", { time: formatTime(g.elapsed) })}
               </span>
@@ -289,7 +289,7 @@ export function Game() {
           {!playing && (
             <button
               onClick={start}
-              className="rounded-full bg-emerald-500 px-6 py-2.5 text-sm font-semibold text-black transition hover:bg-emerald-400"
+              className="bg-signal px-6 py-2.5 text-sm font-bold text-paper transition hover:bg-peach hover:text-ink"
             >
               {phase === "over" ? t("again") : t("start")}
             </button>

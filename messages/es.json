@@ -5,7 +5,17 @@
     "intro": "Ingeniero full-stack con 8 años de experiencia construyendo plataformas SaaS, integraciones de pago y aplicaciones en la nube, principalmente en el backend.",
     "cta_contact": "Contáctame",
     "cta_cv": "Descargar CV",
-    "scroll_cue": "Baja para conocer más de mí"
+    "scroll_cue": "Baja para conocer más de mí",
+    "tag1a": "Winston Pichardo",
+    "tag1b": "y la",
+    "tag1c": "fecha imposible.",
+    "tag2": "Winston es el que la arregla.",
+    "bill_since": "En producción desde 2018",
+    "rating": "FS",
+    "rating_title": "Full Stack",
+    "rating_text": "Backend primero. Frontend cuando importa.",
+    "tilt": "Activar inclinación",
+    "shots": "¿Seis tiros, o solo cinco?"
   },
   "Room": {
     "hint": "Haz clic en un rack para explorar mi carrera",
@@ -15,13 +25,18 @@
     "step1": "iniciando el sistema",
     "step2": "cargando nodos",
     "step3": "conectando la red",
-    "online": "sistema en línea"
+    "online": "sistema en línea",
+    "plates": "Alineando las planchas",
+    "locked": "En registro"
   },
   "About": {
     "title": "Sobre mí",
     "p1": "Soy un ingeniero full-stack de Santiago, República Dominicana, con 8 años de experiencia entre roles a tiempo completo y consultoría. La mayor parte de ese tiempo ha sido en el backend: plataformas SaaS, sistemas de pago, APIs REST y la infraestructura en la nube que las mantiene funcionando. Me importa mucho el rendimiento, desde la optimización de consultas hasta las colas distribuidas, y me gusta hacerme cargo de los sistemas de punta a punta.",
     "p2": "Empecé a hacer freelance siendo adolescente, y a los 17 me fui solo de Santiago para estudiar ingeniería de software en el INTEC, en Santo Domingo, porque la carrera no se ofrecía en mi ciudad en ese momento. Desde entonces he vivido solo y he pagado mis estudios con mi propio trabajo.",
-    "p3": "Fuera del teclado soy ante todo un tipo de música: toco guitarra y escucho de todo, desde rock hasta salsa. También me gusta escribir, ver películas y sentarme con un buen videojuego."
+    "p3": "Fuera del teclado soy ante todo un tipo de música: toco guitarra y escucho de todo, desde rock hasta salsa. También me gusta escribir, ver películas y sentarme con un buen videojuego.",
+    "q1": "Ingeniero de Software Winston Pichardo.",
+    "q2": "No solo le dices qué hacer.",
+    "q3": "Le das el problema y lo sueltas."
   },
   "Nav": {
     "about": "Sobre mí",
@@ -29,7 +44,8 @@
     "projects": "Proyectos",
     "education": "Educación",
     "contact": "Contacto",
-    "fun": "Diversión"
+    "fun": "¿Con suerte?",
+    "night": "Cambiar entre impresión de día y de noche"
   },
   "Experience": {
     "title": "El Sistema",
@@ -38,7 +54,9 @@
     "kind_job": "Tiempo completo",
     "kind_contract": "Contrato",
     "kind_freelance": "Freelance",
-    "kind_education": "Educación"
+    "kind_education": "Educación",
+    "heading": "Experiencia.",
+    "stack": "Stack"
   },
   "Projects": {
     "title": "Proyectos",
@@ -48,14 +66,21 @@
     "kind_hackathon": "Hackathon",
     "kind_experiment": "Experimento",
     "view_repo": "Ver repositorio",
-    "kind_archive": "Proyecto temprano"
+    "kind_archive": "Proyecto temprano",
+    "heading": "Proyectos.",
+    "open": "Abrir la ficha",
+    "close": "Cerrar",
+    "next": "Siguiente",
+    "prev": "Anterior",
+    "built_with": "Hecho con"
   },
   "Education": {
     "title": "Educación y Certificaciones",
     "subtitle": "Estudios formales y las certificaciones que he obtenido en el camino.",
     "certifications": "Licencias y Certificaciones",
     "view_credential": "Ver credencial",
-    "view_all": "Ver todos los certificados"
+    "view_all": "Ver todos los certificados",
+    "heading": "Educación."
   },
   "Game": {
     "title": "Defensa de Uptime",
@@ -144,6 +169,32 @@
     "form_sending": "Enviando...",
     "form_success": "Gracias por escribirme. Te responderé pronto.",
     "form_invalid": "Revisa los campos: un nombre, un correo válido y un mensaje de al menos 10 caracteres.",
-    "form_error": "No se pudo enviar el mensaje. Escríbeme directamente por correo."
+    "form_error": "No se pudo enviar el mensaje. Escríbeme directamente por correo.",
+    "go": "Anda,",
+    "ahead": "alégrame",
+    "make": "el día."
+  },
+  "Fun": {
+    "heading": "¿Te sientes con suerte?",
+    "subtitle": "Dos juegos y una terminal que funciona, para quien llega hasta aquí."
+  },
+  "Footer": {
+    "end": "Fin",
+    "top": "Volver arriba"
+  },
+  "Stack": {
+    "heading": "El stack.",
+    "subtitle": "Todo con lo que he construido, y dónde.",
+    "hint": "Elige una tecnología para ver dónde la he usado.",
+    "used": "Usado en",
+    "kind_professional": "Proyecto profesional",
+    "kind_hackathon": "Hackathon",
+    "kind_experiment": "Experimento",
+    "kind_archive": "Proyecto temprano"
+  },
+  "NotFound": {
+    "title": "¿Seis páginas, o solo cinco?",
+    "body": "Con tanto alboroto, esta se perdió. No está aquí.",
+    "back": "Volver al inicio"
   }
 }
