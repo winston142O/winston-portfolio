@@ -1,6 +1,23 @@
 import type { CareerNode } from "./types";
 
-export const careerNodes: CareerNode[] = [
+// Used at university only, on top of everything from the jobs below
+const collegeOnly = [
+  "Kubernetes",
+  "Terraform",
+  "Jenkins",
+  "NestJS",
+  "RabbitMQ",
+  "Sequelize",
+  "Entity Framework",
+  "Socket.IO",
+  "Docker Compose",
+  "Grafana",
+  "DataDog",
+  "Locust",
+  "Tailwind",
+];
+
+const nodes: CareerNode[] = [
   {
     id: "origami-risk",
     kind: "job",
@@ -38,7 +55,7 @@ export const careerNodes: CareerNode[] = [
         es: "Construí herramientas de desarrollo asistidas por IA, incluyendo una integración MCP con Azure DevOps y documentación automatizada de tickets, que agilizan la investigación y el intercambio de conocimiento.",
       },
     ],
-    tech: [".NET", "C#", "React", "SQL Server", "Flyway", "Temporal", "Azure DevOps", "MCP"],
+    tech: [".NET", "C#", "React", "JavaScript", "SQL Server", "Flyway", "Temporal", "AWS", "Azure DevOps", "GitHub Actions", "Git", "GitHub", "MCP"],
   },
   {
     id: "thryv",
@@ -66,7 +83,7 @@ export const careerNodes: CareerNode[] = [
         es: "Construí middleware de validación de APIs y gestioné políticas de ciclo de vida en AWS S3 para manejo seguro de archivos.",
       },
     ],
-    tech: ["Node.js", "TypeScript", "React", "Stripe", "AWS S3"],
+    tech: ["Node.js", "TypeScript", "React", "MySQL", "Stripe", "Vcita API", "Twilio", "AWS S3", "AWS EC2", "AWS IAM", "GitHub Actions", "Git", "GitHub", "Jira"],
     metrics: [
       {
         value: "44.4%",
@@ -125,8 +142,15 @@ export const careerNodes: CareerNode[] = [
       "Anthropic API",
       "Docker",
       "Railway",
+      "AWS S3",
       "DigitalOcean Spaces",
+      "Twilio",
+      "Next.js",
       "React Native",
+      "NGINX",
+      "GitHub Actions",
+      "Git",
+      "GitHub",
     ],
     metrics: [
       {
@@ -181,6 +205,10 @@ export const careerNodes: CareerNode[] = [
       "TypeScript",
       "Docker",
       "AWS S3",
+      "Azure",
+      "Twilio",
+      "Git",
+      "GitHub",
     ],
   },
   {
@@ -212,7 +240,7 @@ export const careerNodes: CareerNode[] = [
         es: "Desarrollé un sistema POS para facturación, seguimiento de ventas y reportes financieros diarios automatizados.",
       },
     ],
-    tech: ["Python", "Embedded Systems", "SQL"],
+    tech: ["Python", "Django", "C#", "JavaScript", "MySQL", "ZKTeco", "Embedded Systems", "NGINX", "Git", "GitHub"],
     metrics: [
       {
         value: "~2,000",
@@ -260,7 +288,7 @@ export const careerNodes: CareerNode[] = [
         es: "En SegurosChat, lideré la ingeniería de requerimientos de la aplicación web de una gran aseguradora y ayudé a construirla con Laravel y Vue.js.",
       },
     ],
-    tech: ["Django", "Python", "PHP", "Laravel", "Tkinter", "JavaScript"],
+    tech: ["Django", "Python", "PHP", "Laravel", "Vue", "Tkinter", "JavaScript", "Git", "GitHub"],
   },
   {
     id: "intec",
@@ -281,3 +309,19 @@ export const careerNodes: CareerNode[] = [
     tech: [],
   },
 ];
+
+// The degree ran alongside the jobs, so it touched every technology they did
+export const careerNodes: CareerNode[] = nodes.map((node) =>
+  node.kind === "education"
+    ? {
+        ...node,
+        tech: [
+          ...new Set([
+            // Flyway is the one tool that never came up outside Origami Risk
+            ...nodes.flatMap((other) => other.tech).filter((t) => t !== "Flyway"),
+            ...collegeOnly,
+          ]),
+        ],
+      }
+    : node,
+);

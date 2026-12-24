@@ -18,14 +18,14 @@ export function ContactForm() {
 
   if (state.status === "success") {
     return (
-      <p className="mt-8 rounded-xl border border-emerald-900/60 bg-emerald-950/30 px-6 py-5 text-emerald-300">
+      <p className="tagline self-start border-2 border-ink bg-card px-6 py-5 text-2xl">
         {t("form_success")}
       </p>
     );
   }
 
   return (
-    <form action={formAction} className="mt-8 w-full max-w-lg text-left">
+    <form action={formAction} className="w-full max-w-xl">
       <input
         type="text"
         name="website"
@@ -36,46 +36,46 @@ export function ContactForm() {
       />
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="flex flex-col gap-1.5">
-          <span className="text-sm text-neutral-400">{t("form_name")}</span>
+          <span className="text-xs font-extrabold uppercase tracking-widest">{t("form_name")}</span>
           <input
             type="text"
             name="name"
             required
             minLength={2}
             maxLength={200}
-            className="rounded-lg border border-neutral-800 bg-neutral-950/80 px-4 py-2.5 text-sm outline-none transition focus:border-emerald-500"
+            className="border-2 border-ink bg-card px-4 py-3 font-medium outline-none focus:border-signal"
           />
         </label>
         <label className="flex flex-col gap-1.5">
-          <span className="text-sm text-neutral-400">{t("form_email")}</span>
+          <span className="text-xs font-extrabold uppercase tracking-widest">{t("form_email")}</span>
           <input
             type="email"
             name="email"
             required
-            className="rounded-lg border border-neutral-800 bg-neutral-950/80 px-4 py-2.5 text-sm outline-none transition focus:border-emerald-500"
+            className="border-2 border-ink bg-card px-4 py-3 font-medium outline-none focus:border-signal"
           />
         </label>
       </div>
       <label className="mt-4 flex flex-col gap-1.5">
-        <span className="text-sm text-neutral-400">{t("form_message")}</span>
+        <span className="text-xs font-extrabold uppercase tracking-widest">{t("form_message")}</span>
         <textarea
           name="message"
           required
           minLength={10}
           maxLength={5000}
           rows={5}
-          className="rounded-lg border border-neutral-800 bg-neutral-950/80 px-4 py-2.5 text-sm outline-none transition focus:border-emerald-500"
+          className="border-2 border-ink bg-card px-4 py-3 font-medium outline-none focus:border-signal"
         />
       </label>
       {state.status === "error" && (
-        <p className="mt-3 text-sm text-red-400">
+        <p className="mt-3 text-sm font-bold text-signal">
           {state.error === "invalid" ? t("form_invalid") : t("form_error")}
         </p>
       )}
       <button
         type="submit"
         disabled={pending}
-        className="mt-5 w-full rounded-full bg-emerald-500 px-8 py-3.5 font-semibold text-black transition hover:bg-emerald-400 disabled:opacity-60 sm:w-auto"
+        className="offset mt-6 w-full border-2 border-ink bg-ink px-8 py-3.5 font-bold text-paper disabled:opacity-60 sm:w-auto"
       >
         {pending ? t("form_sending") : t("form_send")}
       </button>

@@ -453,18 +453,18 @@ export function Terminal() {
   };
 
   return (
-    <section id="terminal" className="mx-auto w-full max-w-3xl px-6 pb-32">
-      <h2 className="text-3xl font-bold sm:text-4xl">{t("title")}</h2>
-      <p className="mt-2 text-neutral-400">{t("subtitle")}</p>
+    <section id="terminal" className="w-full">
+      <h3 className="display text-4xl">{t("title")}</h3>
+      <p className="mt-2 font-medium text-paper/70">{t("subtitle")}</p>
 
       <div
-        className="mt-8 overflow-hidden rounded-xl border border-neutral-800 bg-black/80"
+        className="mt-8 overflow-hidden border-2 border-paper/30 bg-black"
         onClick={() => inputRef.current?.focus()}
       >
         <div className="flex items-center gap-2 border-b border-neutral-800 bg-neutral-950/80 px-4 py-2.5">
           <span className="size-2.5 rounded-full bg-neutral-700" />
           <span className="size-2.5 rounded-full bg-neutral-700" />
-          <span className="size-2.5 rounded-full bg-emerald-600" />
+          <span className="size-2.5 rounded-full bg-signal" />
           <span className="ml-2 font-mono text-xs text-neutral-500">
             {USER}@{HOST}
           </span>
@@ -493,7 +493,7 @@ export function Terminal() {
               key={i}
               className={`whitespace-pre-wrap break-words ${
                 line.kind === "err"
-                  ? "text-red-400"
+                  ? "text-signal"
                   : line.kind === "in"
                     ? "text-neutral-500"
                     : "text-neutral-300"
@@ -503,7 +503,7 @@ export function Terminal() {
             </pre>
           ))}
           <div className="flex items-baseline gap-2">
-            <span className="shrink-0 text-emerald-400">{prompt}</span>
+            <span className="shrink-0 text-signal">{prompt}</span>
             <input
               ref={inputRef}
               value={value}
@@ -513,7 +513,7 @@ export function Terminal() {
               autoComplete="off"
               autoCapitalize="off"
               aria-label={t("input_label")}
-              className="min-w-0 flex-1 bg-transparent text-neutral-100 caret-emerald-400 outline-none"
+              className="min-w-0 flex-1 bg-transparent text-neutral-100 caret-signal outline-none"
             />
               </div>
             </>

@@ -5,7 +5,16 @@
     "intro": "Full-stack engineer with 8 years of experience building SaaS platforms, payment integrations, and cloud applications, mostly on the backend.",
     "cta_contact": "Get in touch",
     "cta_cv": "Download CV",
-    "scroll_cue": "Scroll down to learn about me"
+    "scroll_cue": "Scroll down to learn about me",
+    "tag1a": "Winston Pichardo",
+    "tag1b": "and the",
+    "tag1c": "impossible deadline.",
+    "tag2": "Winston's the one with the fix.",
+    "bill_since": "In production since 2018",
+    "rating": "FS",
+    "rating_title": "Full Stack",
+    "rating_text": "Backend-first. Frontend when it counts.",
+    "tilt": "Enable tilt"
   },
   "Room": {
     "hint": "Click a rack to explore my career",
@@ -15,13 +24,18 @@
     "step1": "starting the system",
     "step2": "loading nodes",
     "step3": "connecting the network",
-    "online": "system online"
+    "online": "system online",
+    "plates": "Aligning the plates",
+    "locked": "In register"
   },
   "About": {
     "title": "About me",
     "p1": "I'm a full-stack engineer from Santiago, Dominican Republic, with 8 years of experience between full-time roles and consulting. Most of that time has been spent on the backend: SaaS platforms, payment systems, REST APIs, and the cloud infrastructure that keeps them running. I care a lot about performance, from query tuning to distributed queues, and I like owning systems end to end.",
     "p2": "I started freelancing as a teenager, and at 17 I left Santiago on my own to study software engineering at INTEC in Santo Domingo, since the degree wasn't offered in my hometown at the time. I've lived alone and paid for my studies with my own work ever since.",
-    "p3": "Away from the keyboard I'm a music guy above all: I play guitar and listen to everything from rock to salsa. I also like to write, watch films, and sit down with a good video game."
+    "p3": "Away from the keyboard I'm a music guy above all: I play guitar and listen to everything from rock to salsa. I also like to write, watch films, and sit down with a good video game.",
+    "q1": "Software Engineer Winston Pichardo.",
+    "q2": "You don't just tell him what to do.",
+    "q3": "You hand him the problem and turn him loose."
   },
   "Nav": {
     "about": "About",
@@ -29,7 +43,8 @@
     "projects": "Projects",
     "education": "Education",
     "contact": "Contact",
-    "fun": "Fun"
+    "fun": "Feel lucky?",
+    "night": "Switch between day and night print"
   },
   "Experience": {
     "title": "The System",
@@ -38,7 +53,9 @@
     "kind_job": "Full-time",
     "kind_contract": "Contract",
     "kind_freelance": "Freelance",
-    "kind_education": "Education"
+    "kind_education": "Education",
+    "heading": "Experience.",
+    "stack": "Stack"
   },
   "Projects": {
     "title": "Projects",
@@ -48,14 +65,21 @@
     "kind_hackathon": "Hackathon",
     "kind_experiment": "Experiment",
     "view_repo": "View repository",
-    "kind_archive": "Early project"
+    "kind_archive": "Early project",
+    "heading": "Projects.",
+    "open": "Open the file",
+    "close": "Close",
+    "next": "Next",
+    "prev": "Previous",
+    "built_with": "Built with"
   },
   "Education": {
     "title": "Education & Certifications",
     "subtitle": "Formal studies and the certifications I've picked up along the way.",
     "certifications": "Licenses & Certifications",
     "view_credential": "View credential",
-    "view_all": "View all certificates"
+    "view_all": "View all certificates",
+    "heading": "Education."
   },
   "Game": {
     "title": "Uptime Defense",
@@ -144,6 +168,32 @@
     "form_sending": "Sending...",
     "form_success": "Thanks for reaching out. I'll get back to you soon.",
     "form_invalid": "Please check the fields: a name, a valid email, and a message of at least 10 characters.",
-    "form_error": "The message could not be sent. Please email me directly instead."
+    "form_error": "The message could not be sent. Please email me directly instead.",
+    "go": "Got",
+    "ahead": "a problem?",
+    "make": "Hand it over."
+  },
+  "Fun": {
+    "heading": "Do you feel lucky?",
+    "subtitle": "Two games and a working shell, for anyone who scrolls this far."
+  },
+  "Footer": {
+    "end": "The End",
+    "top": "Back to the top"
+  },
+  "Stack": {
+    "heading": "The stack.",
+    "subtitle": "Everything I've shipped with, and where.",
+    "hint": "Pick a technology to see where I've used it.",
+    "used": "Used at",
+    "kind_professional": "Professional project",
+    "kind_hackathon": "Hackathon",
+    "kind_experiment": "Experiment",
+    "kind_archive": "Early project"
+  },
+  "NotFound": {
+    "title": "Six pages, or only five?",
+    "body": "In all the excitement, this one got lost. It isn't here.",
+    "back": "Back to the start"
   }
 }

@@ -255,11 +255,11 @@ function classOf(ch: string, fright: boolean) {
     case ".":
       return "text-neutral-600";
     case "o":
-      return "text-amber-300";
+      return "text-peach";
     case "C":
-      return "text-emerald-300";
+      return "text-paper";
     case "M":
-      return fright ? "text-sky-300" : "text-red-400";
+      return fright ? "text-tan" : "text-signal";
     default:
       return "text-neutral-500";
   }
@@ -371,11 +371,11 @@ export function Pacman({ onExit }: { onExit: (score: number) => void }) {
         </span>
         <span>
           {t("game_lives")}{" "}
-          <span className="text-emerald-400">
+          <span className="text-signal">
             {"C".repeat(Math.max(0, s.lives))}
           </span>
         </span>
-        {s.fright > 0 && <span className="text-sky-300">{t("game_fright")}</span>}
+        {s.fright > 0 && <span className="text-tan">{t("game_fright")}</span>}
         <button
           onClick={() => setSound((v) => !v)}
           className="hover:text-neutral-300"
@@ -392,11 +392,11 @@ export function Pacman({ onExit }: { onExit: (score: number) => void }) {
       </div>
 
       {finished && (
-        <p className="mt-2 text-[12px] text-amber-300">
+        <p className="mt-2 text-[12px] text-peach">
           {s.won ? t("game_win") : t("game_over")}{" "}
           <button
             onClick={quit}
-            className="underline underline-offset-2 hover:text-amber-200"
+            className="underline underline-offset-2 hover:text-paper"
           >
             {t("game_back")}
           </button>
@@ -424,7 +424,7 @@ export function Pacman({ onExit }: { onExit: (score: number) => void }) {
           <button
             aria-label="quit"
             onClick={quit}
-            className="rounded border border-neutral-700 py-2 text-red-400"
+            className="rounded border border-neutral-700 py-2 text-signal"
           >
             x
           </button>

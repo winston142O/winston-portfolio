@@ -18,70 +18,69 @@ export async function Education() {
   const locale = (await getLocale()) as Locale;
 
   return (
-    <section id="education" className="mx-auto w-full max-w-5xl px-6 py-24">
-      <h2 className="text-3xl font-bold sm:text-4xl">{t("title")}</h2>
-      <p className="mt-2 text-neutral-400">{t("subtitle")}</p>
+    <section
+      id="education"
+      className="border-t-2 border-ink px-5 py-24 sm:px-8 sm:py-32"
+    >
+      <h2 className="display reg text-[min(13vw,9rem)]">{t("heading")}</h2>
+      <p className="tagline mt-5 max-w-xl text-xl">{t("subtitle")}</p>
 
-      <div className="mt-12 grid gap-6 sm:grid-cols-2">
+      <div className="mt-12 grid gap-x-16 gap-y-10 md:grid-cols-2">
         {education.map((entry) => (
-          <article
-            key={entry.id}
-            className="rounded-xl border border-neutral-800 bg-neutral-950/85 p-6"
-          >
-            <h3 className="text-lg font-semibold">{entry.school}</h3>
-            <p className="mt-1 text-neutral-300">{entry.degree[locale]}</p>
-            <p className="mt-2 font-mono text-sm text-neutral-500">
+          <article key={entry.id} className="border-t-2 border-ink pt-4">
+            <p className="font-mono text-sm">
               {formatDate(entry.start, locale)} — {formatDate(entry.end, locale)}
             </p>
-            <p className="text-sm text-neutral-500">{entry.location[locale]}</p>
+            <h3 className="display mt-3 text-4xl sm:text-5xl">{entry.school}</h3>
+            <p className="tagline mt-4 text-xl text-signal">
+              {entry.degree[locale]}
+            </p>
+            <p className="mt-1 text-sm font-medium">{entry.location[locale]}</p>
           </article>
         ))}
       </div>
 
-      <div className="mt-16 flex flex-wrap items-center justify-between gap-4">
-        <h3 className="text-xl font-semibold">{t("certifications")}</h3>
+      <div className="mt-20 flex flex-wrap items-end justify-between gap-4">
+        <h3 className="display text-4xl">{t("certifications")}</h3>
         <a
           href={certificatesFolderUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-full border border-neutral-700 px-5 py-2 text-sm font-medium transition hover:border-neutral-400"
+          className="offset border-2 border-ink px-5 py-2.5 text-sm font-bold"
         >
           {t("view_all")} →
         </a>
       </div>
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-6 border-b-2 border-ink">
         {certifications
           .filter((cert) => cert.featured)
           .map((cert) => (
-            <article
+            <li
               key={cert.name}
-              className="flex flex-col rounded-xl border border-neutral-800 bg-neutral-950/85 p-5 transition hover:border-neutral-600"
+              className="grid items-baseline gap-x-6 gap-y-1 border-t-2 border-ink py-4 sm:grid-cols-[1fr_auto] lg:grid-cols-[5fr_4fr_6rem_10rem]"
             >
-              <span className="mb-3 block h-px w-8 bg-emerald-400" />
-              <h4 className="text-sm font-semibold leading-snug">
-                {cert.name}
-              </h4>
-              <p className="mt-2 flex-1 text-sm text-neutral-400">
+              <span className="tagline text-xl">{cert.name}</span>
+              <span className="billing sm:text-right lg:text-left">
                 {cert.issuer}
-              </p>
-              {cert.date && (
-                <p className="mt-2 font-mono text-xs text-neutral-500">
-                  {formatDate(cert.date, locale)}
-                </p>
-              )}
-              {cert.proof && (
+              </span>
+              <span className="font-mono text-sm">
+                {cert.date ? formatDate(cert.date, locale) : ""}
+              </span>
+              {cert.proof ? (
                 <a
                   href={cert.proof}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 text-xs font-medium text-emerald-400 hover:text-emerald-300"
+                  className="text-sm font-bold text-signal decoration-2 underline-offset-4 hover:underline sm:text-right"
                 >
                   {t("view_credential")} →
                 </a>
+              ) : (
+                <span />
               )}
-            </article>
+            </li>
           ))}
-      </div>
+      </ul>
     </section>
   );
 }

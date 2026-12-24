@@ -1,15 +1,16 @@
 import { setRequestLocale } from "next-intl/server";
-import { RoomCanvas } from "@/components/room/RoomCanvas";
+import { Register } from "@/components/poster/Register";
 import { Loader } from "@/components/Loader";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
 import { Experience } from "@/components/sections/Experience";
+import { Stack } from "@/components/sections/Stack";
 import { Projects } from "@/components/sections/Projects";
 import { Education } from "@/components/sections/Education";
 import { Contact } from "@/components/sections/Contact";
-import { Game } from "@/components/sections/Game";
-import { Terminal } from "@/components/sections/Terminal";
+import { AfterDark } from "@/components/sections/AfterDark";
+import { Footer } from "@/components/sections/Footer";
 
 export default async function Home({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
@@ -18,18 +19,19 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   return (
     <>
       <Loader />
-      <RoomCanvas />
+      <Register />
       <Header />
       <main className="relative z-10 flex-1">
         <Hero />
         <About />
         <Experience />
+        <Stack />
         <Projects />
         <Education />
         <Contact />
-        <Game />
-        <Terminal />
+        <AfterDark />
       </main>
+      <Footer />
     </>
   );
 }

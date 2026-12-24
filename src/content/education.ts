@@ -56,6 +56,13 @@ export const education: EducationEntry[] = [
 
 export const certifications: Certification[] = [
   {
+    name: "AI FDE: The Forward Deployed Engineer & Agentic AI Architect",
+    issuer: "Udemy",
+    featured: true,
+    date: "2026-12",
+    proof: drive("1aY9mok3HReDT5eRVGmTiUf0TFy-w8GrX"),
+  },
+  {
     name: "Fortinet Certified Associate in Cybersecurity",
     issuer: "Fortinet",
     featured: true,

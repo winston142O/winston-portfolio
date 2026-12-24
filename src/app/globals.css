@@ -1,68 +1,235 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* 1971 one-sheet: paper, ink, and three spot colours. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-signal: #e2291b;
+  --color-peach: #f3b48a;
+  --color-tan: #b58a5c;
+  --font-sans: var(--font-inter-tight), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root,
+.day-print {
+  --paper: #efe8d8;
+  --card: #f8f3e7;
+  --ink: #0e0d0c;
+}
+
+/* Night print: the same sheet, reversed out of black */
+html[data-night] {
+  --paper: #0e0d0c;
+  --card: #191715;
+  --ink: #efe8d8;
+}
+/* The games band is already a reversed print, so it keeps its own colours */
+html[data-night] .day-print {
+  --paper: #efe8d8;
+  --card: #f8f3e7;
+  --ink: #0e0d0c;
 }
 
 html {
   scroll-behavior: smooth;
+  background: var(--color-paper);
 }
 
 [id] {
   scroll-margin-top: 4.5rem;
 }
 
+body {
+  background: var(--color-paper);
+  /* clip, not hidden: hidden would break the sticky year in Experience */
+  overflow-x: clip;
+  color: var(--color-ink);
+}
+
+::selection {
+  background: var(--color-signal);
+  color: var(--color-paper);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-signal);
+  outline-offset: 3px;
+}
+
+/* Paper grain over everything */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.16;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Poster title setting: heavy, tight, stacked close */
+.display {
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  word-spacing: 0.06em;
+  line-height: 0.88;
+}
+
+/* Tagline setting, as in "Harry's the one with the badge." */
+.tagline {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+}
+
+/* Fine-print credits */
+.billing {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.55;
+  text-transform: uppercase;
+}
+.billing b {
+  font-weight: 800;
+}
+
+/* Colour plates out of register. Headings start like this and snap into
+   register when they scroll into view (see Register.tsx). */
+.reg {
+  --rx: 0em;
+  text-shadow:
+    var(--rx) 0 0 var(--color-signal),
+    calc(var(--rx) * 2) 0 0 var(--color-peach),
+    calc(var(--rx) * -1) 0 0 var(--color-tan);
+  transition: text-shadow 0.9s cubic-bezier(0.16, 0.9, 0.2, 1);
+}
+html[data-reg] .reg:not([data-in]) {
+  --rx: 0.16em;
+}
+.reg[data-in]:hover {
+  --rx: 0.035em;
+  transition-duration: 0.25s;
+}
+
+/* The offset second impression used on cards and buttons */
+.offset {
+  transition:
+    transform 0.18s ease-out,
+    box-shadow 0.18s ease-out;
+}
+.offset:hover,
+.offset[aria-pressed="true"] {
+  transform: translate(-4px, -4px);
+  box-shadow: 8px 8px 0 var(--color-signal);
+}
+
+/* No hover on touch screens, so cards take their second impression as they
+   scroll into view instead */
+@media (hover: none) {
+  article.offset[data-in] {
+    transform: translate(-4px, -4px);
+    box-shadow: 8px 8px 0 var(--color-signal);
+    transition-duration: 0.45s;
+  }
+}
+
+/* Print registration mark as the pointer over the poster */
+.cursor-register {
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' fill='none' stroke='%230e0d0c' stroke-width='1.5'%3E%3Ccircle cx='16' cy='16' r='8'/%3E%3Cpath d='M16 1v30M1 16h30'/%3E%3C/svg%3E")
+      16 16,
+    crosshair;
+}
+html[data-night] .cursor-register {
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' fill='none' stroke='%23efe8d8' stroke-width='1.5'%3E%3Ccircle cx='16' cy='16' r='8'/%3E%3Cpath d='M16 1v30M1 16h30'/%3E%3C/svg%3E")
+      16 16,
+    crosshair;
+}
+
+/* A project file being pulled up over the page, and put back */
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes sheet-down {
+  to {
+    transform: translateY(100%);
+  }
+}
+dialog.sheet[open] {
+  animation: sheet-up 0.6s cubic-bezier(0.7, 0, 0.2, 1);
+}
+dialog.sheet[data-closing] {
+  animation: sheet-down 0.45s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+}
+dialog.sheet::backdrop {
+  background: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.sheet[open],
+  dialog.sheet[data-closing] {
+    animation: none;
+  }
+}
+
+/* Torn corner, as on the one-sheet's top right */
+.torn {
+  clip-path: polygon(
+    0 0, 100% 0, 100% 100%, 88% 97%, 80% 90%, 71% 92%, 63% 84%, 55% 86%,
+    49% 77%, 40% 76%, 36% 66%, 27% 63%, 25% 52%, 17% 47%, 15% 36%, 8% 30%,
+    9% 18%, 3% 12%
+  );
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.caret {
+  animation: caret-blink 1.1s steps(1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-/* Scroll cue: a highlight travelling down the tick, echoing the particle
-   streaks in the hero rather than the usual bouncing chevron. */
-@keyframes scroll-cue-trace {
-  0% {
-    transform: translateY(-100%);
-    opacity: 0;
+  .caret {
+    animation: none;
   }
-  25%,
-  70% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(200%);
-    opacity: 0;
+  .reg,
+  .offset {
+    transition: none;
   }
 }
 
-.scroll-cue-trace {
-  animation: scroll-cue-trace 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+/* Rolling year digits: clip the roll vertically, let the plates spill sideways */
+.digit {
+  display: inline-block;
+  /* Without this the box aligns on the baseline of its last digit, far below */
+  vertical-align: top;
+  height: 1em;
+  line-height: 1;
+  overflow-x: visible;
+  overflow-y: clip;
+}
+.digit > span {
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.digit > span > i {
+  display: block;
+  height: 1em;
+  font-style: normal;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scroll-cue-trace {
-    animation: none;
-    transform: translateY(50%);
+  .digit > span {
+    transition: none;
   }
 }
